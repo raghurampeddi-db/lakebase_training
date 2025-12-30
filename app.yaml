@@ -4,17 +4,21 @@ command:
 
 env:
   # Sensitive values - retrieved from Databricks Secrets
-  - name: PGHOST
-    valueFrom:
-      secretRef:
-        name: lakebase-db-host
-        key: host
-  - name: PGUSER
-    valueFrom:
-      secretRef:
-        name: lakebase-db-user
-        key: user
+  # - name: PGHOST
+  #   valueFrom:
+  #     secretRef:
+  #       name: lakebase-db-host
+  #       key: host
+  # - name: PGUSER
+  #   valueFrom:
+  #     secretRef:
+  #       name: lakebase-db-user
+  #       key: user
   # Non-sensitive configuration values
+  - name: PGHOST
+    value: "instance-035d4936-269e-4bc6-b0ec-eada7c1b2f34.database.cloud.databricks.com"
+  - name: PGUSER
+    value: "raghuram.peddi@databricks.com"
   - name: PGDATABASE
     value: "databricks_postgres"
   - name: PGPORT

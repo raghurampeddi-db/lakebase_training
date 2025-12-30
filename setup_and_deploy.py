@@ -8,12 +8,12 @@ import psycopg2
 from psycopg2.extras import RealDictCursor
 
 # Lakebase connection configuration
-TOKEN = 'eyJraWQiOiI2NDZiZWZkNGY5NjYwMTdiNjk1MjRjOTRlMjcxNzljY2YyZmRlZDU1ZGJiMzQ5N2UwZjEwM2EwMzljZjI2ODU3IiwidHlwIjoiYXQrand0IiwiYWxnIjoiUlMyNTYifQ.eyJjbGllbnRfaWQiOiJkYXRhYnJpY2tzLXNlc3Npb24iLCJzY29wZSI6ImlhbS5jdXJyZW50LXVzZXI6cmVhZCBpYW0uZ3JvdXBzOnJlYWQgaWFtLnNlcnZpY2UtcHJpbmNpcGFsczpyZWFkIGlhbS51c2VyczpyZWFkIiwiaWRtIjoiRUFBPSIsImlzcyI6Imh0dHBzOi8vZTItZGVtby1maWVsZC1lbmcuY2xvdWQuZGF0YWJyaWNrcy5jb20vb2lkYyIsImF1ZCI6IjE0NDQ4MjgzMDU4MTA0ODUiLCJzdWIiOiJzdXJ5YXNhaS50dXJhZ2FAZGF0YWJyaWNrcy5jb20iLCJpYXQiOjE3NjM3NDAxMjgsImV4cCI6MTc2Mzc0MzcyOCwianRpIjoiN2VkYTk5ZTAtNWI2NC00NWVjLTkyZmQtYjAzOTlmMmIxNTU2In0.oaSX4wnqF0Je-H781pYT_nRdl99bo9PWcu5TMqcJY0-i8M1UugiN5_EM2i1aWrLjIXdBmlIdF-NdBVeBSUNgOy5z_RNg21b0H8gkzS6Gw0nnv4uqqFizLcjMkstnt9Xp2-h4kmTK7DZ5Jfr4Wl4nQKSHnII3d6uOHp4srUkc3C7HtzBcmzZON1D2Capc-JSEwytU5eGzVpZiXegfdbcjxXHNOcyY_HD6wJYRfMbdJeFqX236mVtVMYSsgyiIDTWvDF9fmYM-Z_IKaB1MFMm2O19-BFqP4MN-Wbt3H2g2U8KdPHTf-85nrd7ylVIFno3iNJwfzbq0NMoGF-G_sZiy4Q'
+TOKEN = 'eyJraWQiOiI2NDZiZWZkNGY5NjYwMTdiNjk1MjRjOTRlMjcxNzljY2YyZmRlZDU1ZGJiMzQ5N2UwZjEwM2EwMzljZjI2ODU3IiwidHlwIjoiYXQrand0IiwiYWxnIjoiUlMyNTYifQ.eyJjbGllbnRfaWQiOiJkYXRhYnJpY2tzLXNlc3Npb24iLCJzY29wZSI6ImlhbS5jdXJyZW50LXVzZXI6cmVhZCBpYW0uZ3JvdXBzOnJlYWQgaWFtLnNlcnZpY2UtcHJpbmNpcGFsczpyZWFkIGlhbS51c2VyczpyZWFkIiwiaWRtIjoiRUFBPSIsImlzcyI6Imh0dHBzOi8vZTItZGVtby1maWVsZC1lbmcuY2xvdWQuZGF0YWJyaWNrcy5jb20vb2lkYyIsImF1ZCI6IjE0NDQ4MjgzMDU4MTA0ODUiLCJzdWIiOiJyYWdodXJhbS5wZWRkaUBkYXRhYnJpY2tzLmNvbSIsImlhdCI6MTc2NzA5Mzk4NiwiZXhwIjoxNzY3MDk3NTg2LCJqdGkiOiIzMTNiNDA0ZS04ZWMzLTRkMTMtOTZiNi02MTYzYmU3ZjQ0NWIifQ.s2uI6nFJu7_OLBlFx4QUOydcijBEuhb1oVB8l_kjBxABOwXSNOP4IadBzxjW8jaCu08QUM8TlL4fEzazRbF2EjpXNii6EunfhopqFFpq8gdO5P_g2k3BmH1d-AFtC-cB5nwzgNHTKmXnEY5hHxon5YFxY6YLxo6roJfKwAcEIFPhJh1ge7wgGSkXPeaMhTcogOTrhmVmf7dyKhg4xXgInWGA8OdZYr0wMiLVihblv2fPYAbp_1JOsYJVdaZFo4LEH2_hF4MecrJkEXVcNTTvFJIT2pqxTBdhBqos8YxP-6ZU383V06yzm57Lmzyi0wHxQAg7K4gGH0XgDvLL9fLI5A'
 
 LAKEBASE_CONFIG = {
-    'host': 'instance-868832b3-5ee5-4d06-a412-b5d13e28d853.database.cloud.databricks.com',
+    'host': 'instance-035d4936-269e-4bc6-b0ec-eada7c1b2f34.database.cloud.databricks.com',
     'database': 'databricks_postgres',
-    'user': 'token',
+    'user': 'raghuram.peddi@databricks.com',
     'password': TOKEN,
     'port': 5432,
     'sslmode': 'require'
@@ -155,7 +155,7 @@ def main():
     print("=" * 80)
     print("\n🚀 Next Steps:")
     print("   1. Navigate to: https://fe-vm-hls-amer.cloud.databricks.com/")
-    print("   2. Go to: Repos → suryasai.turaga@databricks.com → lakebase-training")
+    print("   2. Go to: Repos → raghuram.peddi@databricks.com → lakebase-training")
     print("   3. Open: dash_app.py")
     print("   4. Click: Run")
     print("   5. Access your dashboard with beautiful Framer Motion animations!")

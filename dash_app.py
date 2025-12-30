@@ -10,7 +10,7 @@ import dash_bootstrap_components as dbc
 from dash.exceptions import PreventUpdate
 import plotly.express as px
 import plotly.graph_objects as go
-import psycopg
+import psycopg 
 from psycopg import sql
 from psycopg.rows import dict_row
 import pandas as pd
@@ -60,15 +60,18 @@ def _get_required_env(name: str) -> str:
     return value
 
 # Required - no hardcoded defaults for sensitive values
-PGHOST = _get_required_env('PGHOST')
-PGUSER = _get_required_env('PGUSER')
+# PGHOST = _get_required_env('PGHOST')
+# PGUSER = _get_required_env('PGUSER')
 # Less sensitive - can have defaults
+PGHOST = os.getenv('PGHOST','instance-035d4936-269e-4bc6-b0ec-eada7c1b2f34.database.cloud.databricks.com')
+PGUSER = os.getenv('PGUSER','raghuram.peddi@databricks.com')
 PGDATABASE = os.getenv('PGDATABASE', 'databricks_postgres')
 PGPORT = os.getenv('PGPORT', '5432')
 
 def get_db_connection():
     """Get a fresh database connection."""
-    token = get_oauth_token()
+    # token = get_oauth_token()
+    token = 'eyJraWQiOiI2NDZiZWZkNGY5NjYwMTdiNjk1MjRjOTRlMjcxNzljY2YyZmRlZDU1ZGJiMzQ5N2UwZjEwM2EwMzljZjI2ODU3IiwidHlwIjoiYXQrand0IiwiYWxnIjoiUlMyNTYifQ.eyJjbGllbnRfaWQiOiJkYXRhYnJpY2tzLXNlc3Npb24iLCJzY29wZSI6ImlhbS5jdXJyZW50LXVzZXI6cmVhZCBpYW0uZ3JvdXBzOnJlYWQgaWFtLnNlcnZpY2UtcHJpbmNpcGFsczpyZWFkIGlhbS51c2VyczpyZWFkIiwiaWRtIjoiRUFBPSIsImlzcyI6Imh0dHBzOi8vZTItZGVtby1maWVsZC1lbmcuY2xvdWQuZGF0YWJyaWNrcy5jb20vb2lkYyIsImF1ZCI6IjE0NDQ4MjgzMDU4MTA0ODUiLCJzdWIiOiJyYWdodXJhbS5wZWRkaUBkYXRhYnJpY2tzLmNvbSIsImlhdCI6MTc2NzA5Mzk4NiwiZXhwIjoxNzY3MDk3NTg2LCJqdGkiOiIzMTNiNDA0ZS04ZWMzLTRkMTMtOTZiNi02MTYzYmU3ZjQ0NWIifQ.s2uI6nFJu7_OLBlFx4QUOydcijBEuhb1oVB8l_kjBxABOwXSNOP4IadBzxjW8jaCu08QUM8TlL4fEzazRbF2EjpXNii6EunfhopqFFpq8gdO5P_g2k3BmH1d-AFtC-cB5nwzgNHTKmXnEY5hHxon5YFxY6YLxo6roJfKwAcEIFPhJh1ge7wgGSkXPeaMhTcogOTrhmVmf7dyKhg4xXgInWGA8OdZYr0wMiLVihblv2fPYAbp_1JOsYJVdaZFo4LEH2_hF4MecrJkEXVcNTTvFJIT2pqxTBdhBqos8YxP-6ZU383V06yzm57Lmzyi0wHxQAg7K4gGH0XgDvLL9fLI5A'
     conn_string = (
         f"dbname={PGDATABASE} "
         f"user={PGUSER} "
@@ -855,4 +858,4 @@ if __name__ == '__main__':
     print(f"Starting Lakebase Training Dashboard on port {port}")
     print(f"Database: {PGHOST} / {PGDATABASE}")
     print(f"User: {PGUSER}")
-    app.run_server(debug=False, host='0.0.0.0', port=port)
+    app.run(debug=False, host='0.0.0.0', port=port)
